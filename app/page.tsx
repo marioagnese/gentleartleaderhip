@@ -1,9 +1,55 @@
 import Image from "next/image";
 
 const amazonEnglish = "https://www.amazon.com/dp/B0GYJQSQ25";
-const portugueseBrazilPaperback = "https://loja.uiclap.com/titulo/ua168586/?_gl=1*o7ctcg*_gcl_au*MTIyOTYyMjY1NC4xNzc3NzI2ODg4*_ga*NTM0MTEyODM0LjE3Nzc3MjY4ODg.*_ga_DYW89XSZSM*czE3Nzc3MzQ2MjEkbzMkZzEkdDE3Nzc3MzU3NjgkajUyJGwwJGgw*_ga_Z61G943P94*czE3Nzc3MzQ2MjEkbzMkZzEkdDE3Nzc3MzU3NjgkajUzJGwwJGgw";
+const portugueseBrazilPaperback =
+  "https://loja.uiclap.com/titulo/ua168586/?_gl=1*o7ctcg*_gcl_au*MTIyOTYyMjY1NC4xNzc3NzI2ODg4*_ga*NTM0MTEyODM0LjE3Nzc3MjY4ODg.*_ga_DYW89XSZSM*czE3Nzc3MzQ2MjEkbzMkZzEkdDE3Nzc3MzU3NjgkajUyJGwwJGgw*_ga_Z61G943P94*czE3Nzc3MzQ2MjEkbzMkZzEkdDE3Nzc3MzU3NjgkajUzJGwwJGgw";
 const portugueseAmazon = "https://www.amazon.com/dp/B0GYJMN8Y4";
 const linkedin = "https://www.linkedin.com/in/marioagnese/";
+
+const books = [
+  {
+    title: "The Way of the Rising Warrior",
+    subtitle: "Twelve Meditations on Becoming",
+    image: "/rising-warrior.jpg",
+    link: "https://www.amazon.com/dp/B0H7KN8229",
+    button: "Buy on Amazon",
+  },
+  {
+    title: "Ground Truth",
+    subtitle: "A Fighter’s Doctrine for Leading Under Pressure",
+    image: "/ground-truth.jpg",
+    link: "https://www.amazon.com/dp/B0H7247PZK",
+    button: "Buy on Amazon",
+  },
+  {
+    title: "Pressão Real",
+    subtitle: "Uma doutrina do tatame para liderar sob pressão",
+    image: "/pressao-real.jpg",
+    link: "https://www.amazon.com/dp/B0H7P7XR5Y",
+    button: "Comprar na Amazon",
+  },
+  {
+    title: "The Way of the Young Warrior",
+    subtitle: "Seven tales. Seven Bushido principles.",
+    image: "/young-warrior-en.jpg",
+    link: "https://www.amazon.com/dp/B0H77XL16K",
+    button: "Buy on Amazon",
+  },
+  {
+    title: "O Caminho do Jovem Guerreiro",
+    subtitle: "Sete histórias. Sete princípios do Bushido.",
+    image: "/young-warrior-pt.jpg",
+    link: "https://www.amazon.com/dp/B0H6MX6J9G",
+    button: "Comprar na Amazon",
+  },
+  {
+    title: "The Way of the Young Warrior",
+    subtitle: "The Manga Version",
+    image: "/young-warrior-manga.jpg",
+    link: "https://www.amazon.com/dp/B0H71ZV3XB",
+    button: "Buy Manga Edition",
+  },
+];
 
 export default function BookLandingPage() {
   return (
@@ -49,10 +95,9 @@ export default function BookLandingPage() {
               </a>
             </div>
 
-<p className="mt-4 text-xs text-white/40">
-  Portuguese edition also available on Amazon outside Brazil
-</p>
-
+            <p className="mt-4 text-xs text-white/40">
+              Portuguese edition also available on Amazon outside Brazil
+            </p>
 
             <p className="mt-8 italic text-white/40">
               “The mat never lies. Neither does the boardroom.”
@@ -108,7 +153,7 @@ export default function BookLandingPage() {
 
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-4">
             {[
-              ["/author-corporate.jpg", "Training and teaching on the mat"],
+              ["/author-corporate.jpg", "Corporate leadership and strategy"],
               ["/author-training-2.jpg", "With Professor Rilion Gracie"],
               ["/academy-lineup.jpg", "The academy community"],
               ["/author-training-3.jpg", "Teaching the next generation"],
@@ -134,10 +179,10 @@ export default function BookLandingPage() {
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-2">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.35em] text-blue-400">
-              Meet the Author
+              About Mario Agnese
             </p>
 
-            <h2 className="mt-5 text-4xl font-semibold">Mario Agnese</h2>
+            <h2 className="mt-5 text-4xl font-semibold">Author. Executive. Black Belt.</h2>
 
             <p className="mt-6 text-white/60">
               Mario Agnese is a 5th degree Gracie Jiu-Jitsu black belt with
@@ -167,7 +212,6 @@ export default function BookLandingPage() {
         </div>
       </section>
 
-
       <section className="bg-zinc-950 px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <p className="text-center text-sm font-semibold uppercase tracking-[0.35em] text-blue-400">
@@ -177,6 +221,7 @@ export default function BookLandingPage() {
           <h2 className="mt-5 text-center text-4xl font-semibold">
             Leadership lessons that land differently.
           </h2>
+
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
             {[
               {
@@ -213,6 +258,59 @@ export default function BookLandingPage() {
         </div>
       </section>
 
+      <section className="bg-black px-6 py-24">
+        <div className="mx-auto max-w-7xl">
+          <p className="text-center text-sm font-semibold uppercase tracking-[0.35em] text-blue-400">
+            More Books by Mario Agnese
+          </p>
+
+          <h2 className="mt-5 text-center text-4xl font-semibold">
+            The Warrior Collection
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-2xl text-center text-white/60">
+            Leadership, pressure, discipline, philosophy, and character — from the mat to life.
+          </p>
+
+          <div className="mt-14 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {books.map((book) => (
+              <div
+                key={book.title + book.subtitle}
+                className="group rounded-3xl border border-white/10 bg-white/[0.04] p-5 transition hover:bg-white/[0.07]"
+              >
+                <div className="overflow-hidden rounded-2xl bg-zinc-900">
+                  <Image
+                    src={book.image}
+                    alt={book.title}
+                    width={600}
+                    height={900}
+                    className="h-[420px] w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+
+                <div className="mt-6">
+                  <h3 className="text-2xl font-semibold text-white">
+                    {book.title}
+                  </h3>
+
+                  <p className="mt-3 min-h-12 text-sm leading-6 text-white/55">
+                    {book.subtitle}
+                  </p>
+
+                  <a
+                    href={book.link}
+                    target="_blank"
+                    className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-black transition hover:bg-white/80"
+                  >
+                    {book.button}
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-white/10 px-6 py-24 text-center">
         <h2 className="text-4xl font-semibold">Choose your edition</h2>
 
@@ -230,8 +328,8 @@ export default function BookLandingPage() {
             target="_blank"
             className="rounded-full bg-white px-8 py-4 font-bold text-black hover:bg-white/80"
           >
-            Buy in Portuguese 
-            </a>
+            Buy in Portuguese
+          </a>
         </div>
       </section>
     </main>
