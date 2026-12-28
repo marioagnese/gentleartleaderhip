@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 
-const measurementId = process.env.NEXT_PUBLIC_GAL_GA4_ID;
+const measurementId = process.env.NEXT_PUBLIC_GAL_GA4_ID ?? 'G-NK1RDC7X68';
 const domain = 'gentleartleadership.com';
 const pages = new Map([
   ['/', 'Gentle Art Leadership'],
@@ -15,7 +15,7 @@ type TagWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
-function initialize(id: string) {
+function initialize(id: string, context: Record<string, string>) {
   const w = window as TagWindow;
   w.dataLayer ??= [];
   w.gtag ??= function () {
@@ -25,6 +25,7 @@ function initialize(id: string) {
   };
   w.gtag('js', new Date());
   w.gtag('config', id, {
+    ...context,
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
@@ -37,6 +38,7 @@ export default function SiteAnalytics() {
   const path = usePathname();
   const [enabled, setEnabled] = useState(false);
   const initialized = useRef(false);
+  const paused = useRef(false);
   useEffect(() => {
     if (!measurementId || !/^G-[A-Z0-9]{10}$/.test(measurementId)) return;
     if (![domain, 'www.' + domain].includes(location.hostname)) return;
@@ -44,11 +46,18 @@ export default function SiteAnalytics() {
     const w = window as TagWindow;
     const disabled = ('ga-disable-' + measurementId);
     const title = pages.get(path);
-    Object.assign(w, { [disabled]: !title });
-    if (!title) return;
-    const tag = initialized.current && w.gtag ? w.gtag : initialize(measurementId);
-    initialized.current = true;
-    setEnabled(true);
+    if (!paused.current && Reflect.get(w, disabled) === true) return;
+    if (!title) {
+      if (initialized.current) {
+        paused.current = true;
+        Reflect.set(w, disabled, true);
+      }
+      return;
+    }
+    if (paused.current) {
+      Reflect.set(w, disabled, false);
+      paused.current = false;
+    }
     const url = new URL(path, location.origin);
     const query = new URLSearchParams(location.search);
     for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
@@ -60,6 +69,9 @@ export default function SiteAnalytics() {
       page_title: title,
       page_referrer: document.referrer ? new URL(document.referrer).origin : '',
     };
+    const tag = initialized.current && w.gtag ? w.gtag : initialize(measurementId, context);
+    initialized.current = true;
+    setEnabled(true);
     tag('set', context);
     tag('event', 'page_view', { ...context, send_to: measurementId });
     function onBookLink(event: MouseEvent) {
