@@ -23,13 +23,15 @@ function initialize(id: string, context: Record<string, string>) {
     // eslint-disable-next-line prefer-rest-params
     w.dataLayer!.push(arguments);
   };
-  w.gtag('js', new Date());
-  w.gtag('config', id, {
+  // New Google tags can fire at initialization, before a config command.
+  w.gtag('set', {
     ...context,
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
   });
+  w.gtag('js', new Date());
+  w.gtag('config', id, { send_page_view: false });
   return w.gtag;
 }
 
